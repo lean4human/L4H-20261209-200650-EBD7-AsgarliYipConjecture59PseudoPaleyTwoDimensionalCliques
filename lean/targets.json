@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-200650-EBD7-AsgarliYipConjecture59PseudoPaleyTwoDimensionalCliques",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p$ be an odd prime and $g$ a generator of $\\mathbb F_{p^4}^{\\times}$. For $0\\le j\\le p$, put $C_j=g^j\\langle g^{p+1}\\rangle$. For $I\\subseteq\\{0,1,\\ldots,p\\}$ of size $(p+1)/2$, let $PP(p^4,p+1,I)$ be the Cayley graph on the additive group of $\\mathbb F_{p^4}$ with connection set $\\bigcup_{j\\in I}C_j$.\n\nProve that a two-dimensional $\\mathbb F_p$-subspace $V$ of $\\mathbb F_{p^4}$ containing $1$ is a clique in $PP(p^4,p+1,I)$ for some such $I$ if and only if there is an odd integer $k$ with\n$$\nV=\\mathbb F_p\\oplus g^{(p+1)k}\\mathbb F_p.\n$$",
+          "title": "Asgarli–Yip Conjecture 5.9 on two-dimensional cliques in pseudo-Paley graphs",
+          "value": "The classification identifies exactly which planes through $1$ occur as cliques when the connection set may vary. Every such clique has $p^2$ vertices and attains the Delsarte bound for its graph."
+        },
+        "zh": {
+          "statement": "设 $p$ 是奇素数，$g$ 是 $\\mathbb F_{p^4}^{\\times}$ 的一个生成元。对 $0\\le j\\le p$，令 $C_j=g^j\\langle g^{p+1}\\rangle$。对满足 $|I|=(p+1)/2$ 的 $I\\subseteq\\{0,1,\\ldots,p\\}$，令 $PP(p^4,p+1,I)$ 为 $\\mathbb F_{p^4}$ 的加法群上以 $\\bigcup_{j\\in I}C_j$ 为连接集的凯莱图。\n\n证明：含 $1$ 的二维 $\\mathbb F_p$-子空间 $V\\subseteq\\mathbb F_{p^4}$ 在某个这样的 $PP(p^4,p+1,I)$ 中是一个团，当且仅当存在奇整数 $k$ 使得\n$$\nV=\\mathbb F_p\\oplus g^{(p+1)k}\\mathbb F_p.\n$$",
+          "title": "Asgarli–Yip 猜想 5.9：伪 Paley 图中的二维团",
+          "value": "这一分类刻画了允许连接集变化时，哪些含 $1$ 的二维子空间可以成为团。每个这样的团都有 $p^2$ 个顶点，达到相应图的 Delsarte 上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shamil Asgarli",
+          "Chi Hoi Yip"
+        ],
+        "locator": "§5.3, Conjecture 5.9, printed and PDF p. 17. The conventions on the prime and primitive root and the cyclotomic classes are on p. 1. Definition 1.1 spans pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Asgarli and Yip proposed the classification and reported a SageMath verification for all odd primes below 100 in Appendix C. The linked fixed TrureTuring declaration proves the equivalence for every odd prime.",
+        "revision": "c63912e5ee717f5cd1bc38fb30a07b8f069ad814",
+        "sha256": "64ad2bdfa67bb8cffe428453413a53dc7ced3c5eb735cf586327caa5f304ab3d"
+      },
+      "state": "preparing",
+      "target_digest": "02e260700571c7b0c8902674d0d3d3798502d41895ff1933f28c4df9ccc903c7"
+    }
+  }
 }
