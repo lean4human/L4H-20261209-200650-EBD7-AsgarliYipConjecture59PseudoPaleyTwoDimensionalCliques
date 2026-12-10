@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "自然数 0 和 1 不满足素性，偶素数 2 由 p ≠ 2 排除，最小允许素数为 3。",
+      "clause": "odd-prime",
+      "conclusion": "对任意符合条件的 p，剩余命题断言同一子空间的团条件与奇指数表示等价。",
+      "definitions": "Fact p.Prime 提供自然数的素性实例，p ≠ 2 与素性合起来等价于 p 是奇素数。",
+      "dependencies": "素性实例用于构造 GaloisField p 4 和 ZMod p 的素域结构，并使 p + 1 为偶数。",
+      "hypotheses": "Lean 将素性和 p ≠ 2 放在生成元、子空间及等价式的量词之前，覆盖两条方向。",
+      "nonvacuity": "p = 3 提供实际的素数实例，论文第 18 页的 Paley 特例还提供满足图及平面条件的示例。",
+      "quantifiers": "论文第 1 页的约定适用于猜想 5.9。Lean 对任意自然数 p 在素性和排除 2 的条件下断言后续命题。",
+      "scope_and_credit": "这是 Asgarli 与 Yip 在 v5 第 1 页使用的全篇参数约定。附录 C 的小素数检验是有限证据。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对允许的 p，p⁴−1 大于 1，所以 0 或 1 均不能满足这里的本原根条件。",
+      "clause": "primitive-generator",
+      "conclusion": "奇指数表示中的幂和图的分圆类都以此前固定的生成元为底，保留作者的约定。",
+      "definitions": "有限域乘法群的阶为 p⁴−1。本原根条件表示 g 有这个精确阶，即生成全体非零元素。",
+      "dependencies": "解释此处 IsPrimitiveRoot 依赖乘法群阶 p⁴−1 及其循环性，以及 GaloisField p 4 的基数。",
+      "hypotheses": "g 必须满足 IsPrimitiveRoot 条件，且 p 沿用前面的奇素数。两侧引用同一 g。",
+      "nonvacuity": "有限域的非零元素构成循环群，因此对每个允许的 p 都存在满足条件的 g。",
+      "quantifiers": "论文第 1 页取任意本原元后固定。Lean 先量化 g，再将同一个 g 用于图和等价式。",
+      "scope_and_credit": "本原元约定取自论文第 1 页，适用于该论文第 17 页猜想 5.9 的两个方向。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "j = 0 给出子群且含 1，j = p 是最后一个余数类。有限阶允许用非负 m 表示全部子群元素。",
+      "clause": "cyclotomic-classes",
+      "conclusion": "Lean 定义给出与论文相同的分圆类，连接集可逐个指标取用这些类。",
+      "definitions": "周期群 ⟨g^(p+1)⟩ 的陪集 g^j⟨g^(p+1)⟩ 正是所有指数为 j+(p+1)m 的幂。",
+      "dependencies": "p+1 整除 p⁴−1，且 g 生成乘法群，所以该子群的指数为 p+1，陪集正好由这些余数编号。",
+      "hypotheses": "g 具有精确阶 p⁴−1，且团条件中的 I 受 Finset.range (p+1) 约束，故其 j 落在 0 至 p。",
+      "nonvacuity": "对每个允许的 j，m = 0 给出成员 g^j。所有类均只含非零元素。",
+      "quantifiers": "每个允许的指标 j 有一个分圆类。Lean 在元素的成员条件内存在量化自然数 m。",
+      "scope_and_credit": "论文第 1 页在定义 1.1 之前引入 N 阶分圆类。此处取 N = p+1，适用于猜想 5.9。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "并集保留 I 中的所有指标，包括可能出现的 0。空集由于基数要求无法作为团条件的见证。",
+      "clause": "graph-connection",
+      "conclusion": "对于同一 p、g 和 I，Lean 图按论文的连接集判定邻接，从而使用相同的团条件。",
+      "definitions": "Lean 对同一分圆类取并，且 PP 的顶点类型为整个 GaloisField p 4，与扩域加法群一致。",
+      "dependencies": "依赖前面的分圆类定义。p ≡ −1 (mod p+1) 给出定义 1.1 所说的半本原情形。",
+      "hypotheses": "定义 1.1 的参数在这里是 q = p⁴，2d = p+1。该数整除 q−1，I 的基数恰为 d。",
+      "nonvacuity": "因 p ≥ 3，可以在 p+1 个指标中选出 (p+1)/2 个。全偶指标集给出论文第 18 页的 Paley 图。",
+      "quantifiers": "给定 p、g 和 I 后，连接集对 I 中全部指标取并。存在量词作用于 I 的选择。",
+      "scope_and_credit": "来源为论文第 1–2 页定义 1.1 和式 (1)，以及第 17 页 §5.3 选定的图参数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相同顶点从图关系中排除，且差为 0 时不属于任何分圆类。交换两点得到同一邻接条件。",
+      "clause": "distinct-adjacency",
+      "conclusion": "Lean 图中 x 与 y 邻接恰当二者相异且 y−x 属于该并集，与两种语言的正文条件一致。",
+      "definitions": "fromRel 要求异点并对关系作对称化。由于连接集取负封闭，两个差的成员条件彼此等价。",
+      "dependencies": "用到 fromRel 的异点与对称化定义、g 的本原性，以及 g^(p+1) 生成的子群。",
+      "hypotheses": "奇素数给出 2(p+1) | p⁴−1，所以 −1 = g^((p⁴−1)/2) 在 C₀ 中，各陪集取负封闭。",
+      "nonvacuity": "例如 I 含 0 时，0 和 1 是两个不同顶点，其差 1 属于 C₀，因而存在实际的边。",
+      "quantifiers": "邻接规则适用于任意有序写法的两个顶点。IsClique 对团内所有相异的顶点应用邻接。",
+      "scope_and_credit": "论文定义 1.1 的 Cayley 图与 §2.3 第 7 页的差集判据支持这条邻接规则。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "排除维数 0、1 和高于 2 的子空间，也排除任何不含 1 的二维子空间。",
+      "clause": "prime-field-plane",
+      "conclusion": "团条件和奇指数表示均对同一个 V 断言。维数前提同时保证右侧两个生成方向线性独立。",
+      "definitions": "ZMod p 表示素域，GaloisField p 4 表示扩域。Submodule 是对这段素域标量作用的线性子空间。",
+      "dependencies": "此对应依赖 GaloisField p 4 的素域标量作用及 finrank 对有限维子空间的解释。",
+      "hypotheses": "finrank 恰为 2，且扩域的 1 属于 V。子空间还自动含 0，符合论文中平面经过 0 和 1 的用法。",
+      "nonvacuity": "二次子域 F_(p²) 是一个含 1 的二维 F_p-子空间，论文第 18 页还将它用作 Paley 情形的团。",
+      "quantifiers": "量词涵盖每个满足指定维数和含 1 条件的子空间 V，并置于图和奇指数见证的量词之前。",
+      "scope_and_credit": "第 17 页猜想 5.9 规定维数和 1∈V。第 18 页和第 28 页明确使用 F_p-子空间。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p+1 为偶数，除法给出准确一半。全偶集允许作为见证，空集和超过规定大小的集合无法作见证。",
+      "clause": "existential-clique",
+      "conclusion": "Lean 的 ↔ 同时要求成团时存在奇指数表示，以及奇指数表示时存在合适的图使 V 成团。",
+      "definitions": "Finset.range (p+1) 对应指标 0 至 p，I.card 对应集合基数，IsClique 对应顶点子集成团。",
+      "dependencies": "此句使用定义 1.1 的参数限制、前述邻接定义及 V 含 0 和 1 的事实。",
+      "hypotheses": "I 的基数恰为 (p+1)/2。若 V 成团，0 与 1 的边迫使 1∈C₀ 且 0∈I，因为各类互不相交。",
+      "nonvacuity": "论文第 18 页给出 I = {0,2,…,p−1} 和 V = F_(p²) 的 Paley 情形，满足这个存在条件。",
+      "quantifiers": "对固定的 p、g 和 V，只需存在一个满足范围、基数和团条件的 I。左右两端各自存在量化见证。",
+      "scope_and_credit": "猜想 5.9 是对存在图的等价式。第 17 页猜想 5.8 另有固定图中的分类与计数范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "奇性排除零和偶数，负奇整数可用模同一偶数阶的奇自然数替换。退化的一维张成无法等于 V。",
+      "clause": "odd-exponent-span",
+      "conclusion": "g^(p+1) 的阶 N=(p−1)(p²+1) 为偶数，整数模 N 的最小非负代表保持奇性和幂值。",
+      "definitions": "素域与 g^((p+1)k) 乘以素域是两个方向。其和等于 Lean 中由 1 和该幂张成的子空间。",
+      "dependencies": "依赖本原根的阶公式以及有限维线性代数中二维空间由两向量张成时的线性独立性。",
+      "hypotheses": "先验的二维条件保证若该张成等于 V，则两个生成向量独立，故纸面上的和确实为直和。",
+      "nonvacuity": "在 Paley 示例中，k=(p²+1)/2 是奇数。对应的幂在二次子域内且阶为 2(p−1)，因此与 1 张成该平面。",
+      "quantifiers": "论文在右端存在量化奇整数 k，Lean 存在量化奇自然数。任何后者都可直接嵌入整数域。",
+      "scope_and_credit": "这是 Asgarli 与 Yip 第 17 页猜想 5.9 的完整右端，固定 TrureTuring 声明证明这个双向分类。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e9ecb38e3a400b60124d0e20ef45fb827d97fb16e68fc6322dc6c065d80c3eb2",
+  "repository": "lean4human/L4H-20261209-200650-EBD7-AsgarliYipConjecture59PseudoPaleyTwoDimensionalCliques",
+  "reviewer_operation": "site-review-J9HgcY-_oSOuqXUP9Y8c4It7w0gpjjyUNj9c7qD2Hbc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 README 第 5–10、18 行和论文第 17 页猜想 5.9 及其定义已逐项对照。审核覆盖奇素数、本原元、分圆类、连接集、相异点的邻接、含 1 且恰为二维的素域子空间、存在合规指标集时的团条件，以及由奇整数指数给出的直和。Lean 双向量词、偶数阶取代表和等维张成均保留原命题。附录 C 记载有限计算，固定上游结果覆盖全体允许参数。",
+  "source_digest": "64ad2bdfa67bb8cffe428453413a53dc7ced3c5eb735cf586327caa5f304ab3d",
+  "target_id": "proposition"
+}

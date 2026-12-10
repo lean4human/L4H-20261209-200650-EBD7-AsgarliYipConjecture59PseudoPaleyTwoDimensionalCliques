@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ be an odd prime",
+      "id": "odd-prime",
+      "lean_fragment": "∀ (p : ℕ) [Fact p.Prime], p ≠ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$g$ a generator of $\\mathbb F_{p^4}^{\\times}$",
+      "id": "primitive-generator",
+      "lean_fragment": "∀ g : GaloisField p 4, IsPrimitiveRoot g (p ^ 4 - 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0\\le j\\le p$, put $C_j=g^j\\langle g^{p+1}\\rangle$.",
+      "id": "cyclotomic-classes",
+      "lean_fragment": "{x | ∃ m : ℕ, x = g ^ (j + (p + 1) * m)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $PP(p^4,p+1,I)$ be the Cayley graph on the additive group of $\\mathbb F_{p^4}$ with connection set $\\bigcup_{j\\in I}C_j$.",
+      "id": "graph-connection",
+      "lean_fragment": "⋃ j ∈ I, AsgarliYip59.cyclotomicClass p g j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two distinct vertices $x,y$ of the Cayley graph are adjacent when $y-x\\in\\bigcup_{j\\in I}C_j$.",
+      "id": "distinct-adjacency",
+      "lean_fragment": "SimpleGraph.fromRel (fun x y => y - x ∈ AsgarliYip59.connection p g I)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a two-dimensional $\\mathbb F_p$-subspace $V$ of $\\mathbb F_{p^4}$ containing $1$",
+      "id": "prime-field-plane",
+      "lean_fragment": "∀ V : Submodule (ZMod p) (GaloisField p 4),\n      Module.finrank (ZMod p) V = 2 → (1 : GaloisField p 4) ∈ V →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is a clique in $PP(p^4,p+1,I)$ for some such $I$ if and only if",
+      "id": "existential-clique",
+      "lean_fragment": "((∃ I : Finset ℕ, I ⊆ Finset.range (p + 1) ∧ I.card = (p + 1) / 2 ∧\n          (AsgarliYip59.PP p g I).IsClique (V : Set (GaloisField p 4))) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is an odd integer $k$ with\n$$\nV=\\mathbb F_p\\oplus g^{(p+1)k}\\mathbb F_p.\n$$",
+      "id": "odd-exponent-span",
+      "lean_fragment": "∃ k : ℕ, Odd k ∧ V = Submodule.span (ZMod p) {1, g ^ ((p + 1) * k)}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c63912e5ee717f5cd1bc38fb30a07b8f069ad814",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the graph construction and states both implications for every odd prime and every primitive element. The cited TrureTuring theorem proves the full equivalence and supplies a candidate solution for the pinned target.",
+      "credit": "Shamil Asgarli and Chi Hoi Yip posed Conjecture 5.9 in arXiv:2110.07176v5 and recorded the SageMath check for odd primes below 100 in Appendix C. The later Lean proof is credited to TrureTuring at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "The conjecture classifies the prime-field planes through 1 that can occur as cliques when the cyclotomic connection set varies. These planes have p² vertices, attaining the Delsarte bound for their graphs.",
+      "statement": "Let $p$ be an odd prime and $g$ a generator of $\\mathbb F_{p^4}^{\\times}$. For $0\\le j\\le p$, put $C_j=g^j\\langle g^{p+1}\\rangle$. For $I\\subseteq\\{0,1,\\ldots,p\\}$ of size $(p+1)/2$, let $PP(p^4,p+1,I)$ be the Cayley graph on the additive group of $\\mathbb F_{p^4}$ with connection set $\\bigcup_{j\\in I}C_j$.\n\nProve that a two-dimensional $\\mathbb F_p$-subspace $V$ of $\\mathbb F_{p^4}$ containing $1$ is a clique in $PP(p^4,p+1,I)$ for some such $I$ if and only if there is an odd integer $k$ with\n$$\nV=\\mathbb F_p\\oplus g^{(p+1)k}\\mathbb F_p.\n$$",
+      "title": "Asgarli–Yip Conjecture 5.9 on two-dimensional cliques in pseudo-Paley graphs"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定图的构造，对所有奇素数和所有本原元表达双向蕴含。所引 TrureTuring 定理证明了完整等价式，可作为固定目标的解答。",
+      "credit": "Shamil Asgarli 和 Chi Hoi Yip 在 arXiv:2110.07176v5 提出猜想 5.9，并在附录 C 报告所有小于 100 的奇素数的 SageMath 检验。后续 Lean 证明归于固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 TrureTuring。",
+      "motivation": "连接集允许随指标集变化时，猜想刻画含 1 的素域平面中哪些能够成团。这样的平面团有 p² 个顶点，达到相应图的 Delsarte 上界。",
+      "statement": "设 $p$ 是奇素数，$g$ 是 $\\mathbb F_{p^4}^{\\times}$ 的一个生成元。对 $0\\le j\\le p$，令 $C_j=g^j\\langle g^{p+1}\\rangle$。对满足 $|I|=(p+1)/2$ 的 $I\\subseteq\\{0,1,\\ldots,p\\}$，令 $PP(p^4,p+1,I)$ 为 $\\mathbb F_{p^4}$ 的加法群上以 $\\bigcup_{j\\in I}C_j$ 为连接集的凯莱图。\n\n证明：含 $1$ 的二维 $\\mathbb F_p$-子空间 $V\\subseteq\\mathbb F_{p^4}$ 在某个这样的 $PP(p^4,p+1,I)$ 中是一个团，当且仅当存在奇整数 $k$ 使得\n$$\nV=\\mathbb F_p\\oplus g^{(p+1)k}\\mathbb F_p.\n$$",
+      "title": "Asgarli–Yip 猜想 5.9：伪 Paley 图中的二维团"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-200650-EBD7-AsgarliYipConjecture59PseudoPaleyTwoDimensionalCliques",
+  "review_scope": {
+    "boundary_cases": "素性排除 0 和 1，p ≠ 2 排除唯一偶素数。图无自环。0∈I 由含 0 与 1 的团推得。负奇指数可用模 g^(p+1) 的偶数阶取代表。",
+    "correspondence": {
+      "conclusion": "同一个 V 在某个合适的图中成团，当且仅当它是 F_p 与 g^((p+1)k)F_p 的直和，其中存在奇整数 k。",
+      "correspondence": "Lean 使用素性和 p ≠ 2、本原根、finrank 与成员条件。fromRel 实现差的邻接，I 与 k 分居 ↔ 两端。奇整数可模偶数阶换为奇自然数，二维条件将二元张成解释为直和。",
+      "definitions": "令 q=p⁴、2d=p+1。分圆类是 ⟨g^(p+1)⟩ 的陪集，连接集取指定类的并，以顶点差定义加法凯莱图。各类取负封闭，使 fromRel 的对称化给出同一邻接。",
+      "hypotheses": "任取奇素数 p 和 F_(p⁴) 的乘法群生成元 g，再任取含 1 的二维 F_p-线性子空间 V。左端存在量化恰含 (p+1)/2 个合法指标的 I。",
+      "reviewer": "site-review-J9HgcY-_oSOuqXUP9Y8c4It7w0gpjjyUNj9c7qD2Hbc",
+      "scope": "审核涵盖猜想 5.9 的完整双向分类及其图定义。第 17 页猜想 5.8 的计数与固定图的最大团分类，以及第 16 页猜想 5.6 的计数，各有独立范围。",
+      "source_statement": "固定原稿第 5–10、18 行对应 arXiv:2110.07176v5 第 17 页 §5.3 猜想 5.9。图由第 1–2 页定义 1.1 和式 (1) 给出，素域标量由第 18、28 页的用法明确。"
+    },
+    "dependencies": "命题依赖 Mathlib 的有限域、素域标量作用、本原根、子空间维数、SimpleGraph.fromRel 和 IsClique。证明文件引用已登记的固定上游 result，准入与 CI 由服务端核验。",
+    "domains": "p 和 Lean 中的指数在自然数域，源文允许整数指数。顶点是整个扩域，V 的标量来自素域，I 为 0 至 p 内的有限集合。",
+    "nonvacuity": "每个允许的 p 都有乘法群生成元。论文第 18 页的 Paley 情形使用全偶指标集，二次子域是所需平面团，并由 k=(p²+1)/2 的奇指数给出。",
+    "preparer": "site-publication-c63912e5ee717f5cd1bc38fb30a07b8f069ad814",
+    "reviewer": "site-review-J9HgcY-_oSOuqXUP9Y8c4It7w0gpjjyUNj9c7qD2Hbc",
+    "source_sha256": "64ad2bdfa67bb8cffe428453413a53dc7ced3c5eb735cf586327caa5f304ab3d",
+    "target_digest": "02e260700571c7b0c8902674d0d3d3798502d41895ff1933f28c4df9ccc903c7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shamil Asgarli",
+      "Chi Hoi Yip"
+    ],
+    "locator": "§5.3, Conjecture 5.9, printed and PDF p. 17. The conventions on the prime and primitive root and the cyclotomic classes are on p. 1. Definition 1.1 spans pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Asgarli and Yip proposed the classification and reported a SageMath verification for all odd primes below 100 in Appendix C. The linked fixed TrureTuring declaration proves the equivalence for every odd prime.",
+    "revision": "c63912e5ee717f5cd1bc38fb30a07b8f069ad814",
+    "sha256": "64ad2bdfa67bb8cffe428453413a53dc7ced3c5eb735cf586327caa5f304ab3d"
+  },
+  "source_digest": "64ad2bdfa67bb8cffe428453413a53dc7ced3c5eb735cf586327caa5f304ab3d",
+  "sources": {
+    "README.md": {
+      "sha256": "64ad2bdfa67bb8cffe428453413a53dc7ced3c5eb735cf586327caa5f304ab3d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.FieldTheory.Finite.GaloisField\nimport Mathlib.NumberTheory.LegendreSymbol.Basic\nimport Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots\nimport Mathlib.FieldTheory.PrimeField\nimport Mathlib.Combinatorics.SimpleGraph.Clique\n\n/-- The class of powers of `g` with exponent congruent to `j` modulo `p + 1`. -/\ndef AsgarliYip59.cyclotomicClass (p : ℕ) [Fact p.Prime]\n    (g : GaloisField p 4) (j : ℕ) : Set (GaloisField p 4) :=\n  {x | ∃ m : ℕ, x = g ^ (j + (p + 1) * m)}\n\ndef AsgarliYip59.connection (p : ℕ) [Fact p.Prime]\n    (g : GaloisField p 4) (I : Finset ℕ) : Set (GaloisField p 4) :=\n  ⋃ j ∈ I, AsgarliYip59.cyclotomicClass p g j\n\ndef AsgarliYip59.PP (p : ℕ) [Fact p.Prime]\n    (g : GaloisField p 4) (I : Finset ℕ) : SimpleGraph (GaloisField p 4) :=\n  SimpleGraph.fromRel (fun x y => y - x ∈ AsgarliYip59.connection p g I)\n\n/-- Asgarli–Yip Conjecture 5.9, arXiv:2110.07176v5, p. 17. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 →\n    ∀ g : GaloisField p 4, IsPrimitiveRoot g (p ^ 4 - 1) →\n    ∀ V : Submodule (ZMod p) (GaloisField p 4),\n      Module.finrank (ZMod p) V = 2 → (1 : GaloisField p 4) ∈ V →\n      ((∃ I : Finset ℕ, I ⊆ Finset.range (p + 1) ∧ I.card = (p + 1) / 2 ∧\n          (AsgarliYip59.PP p g I).IsClique (V : Set (GaloisField p 4))) ↔\n        ∃ k : ℕ, Odd k ∧ V = Submodule.span (ZMod p) {1, g ^ ((p + 1) * k)})\n",
+    "state": "preparing",
+    "target_digest": "02e260700571c7b0c8902674d0d3d3798502d41895ff1933f28c4df9ccc903c7"
+  },
+  "target_id": "proposition"
+}
